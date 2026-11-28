@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Udhar Khata</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF3EF;--card:#fff;--ink:#14392B;--mut:#5d7468;--acc:#F2B01E;--due:#B83A26;--ok:#1F7A4D;--line:#d3e0d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1F18;--card:#183025;--ink:#E4F0E9;--mut:#8fa99b;--acc:#F2B01E;--due:#F08A73;--ok:#6fd3a0;--line:#2a4538}}
+:root[data-theme="dark"]{--bg:#0F1F18;--card:#183025;--ink:#E4F0E9;--mut:#8fa99b;--acc:#F2B01E;--due:#F08A73;--ok:#6fd3a0;--line:#2a4538}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Mukta,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 14px 90px}
+.total{background:var(--ink);color:var(--bg);border-radius:18px;padding:18px 18px 16px}
+.total small{opacity:.75;font-size:14px}
+.total .big{font-size:46px;font-weight:800;line-height:1.1}
+.total .row{display:flex;gap:18px;margin-top:6px;font-size:14px;opacity:.9;flex-wrap:wrap}
+.banner{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--acc);color:#2b2000;font-weight:600}
+.btns{display:flex;gap:8px;margin:12px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 14px;font-weight:600}
+.p{background:var(--acc);color:#2b2000;flex:1}
+.s{background:var(--card);color:var(--ink);border:1px solid var(--line);flex:1}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin:14px 0 6px}
+.tabs button{background:none;color:var(--mut);border-radius:0;flex:1;padding:10px;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--ink);border-color:var(--acc)}
+h3{margin:18px 0 6px;font-size:15px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px}
+.it .n{flex:1;min-width:0}.it .n b{display:block;overflow-wrap:anywhere}.it .n span{font-size:13px;color:var(--mut)}
+.it .a{font-weight:800;white-space:nowrap}.pay .a{color:var(--ok)}
+.x{background:none;color:var(--mut);padding:4px 8px;font-size:18px}
+.empty{text-align:center;color:var(--mut);padding:28px 10px}
+dialog{border:0;border-radius:18px;padding:18px;width:min(92vw,420px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+label{display:block;font-size:14px;color:var(--mut);margin-top:10px}
+input,select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv{margin-top:10px;font-weight:800;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow-y:auto;padding:8px 0 2px}
+.chips button{flex:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:6px 10px;border-radius:20px;font-weight:400}
+.em{font-size:26px;line-height:1}
+.err{color:var(--due);font-size:14px;min-height:20px;margin-top:6px}
+.it .n .st{display:flex;align-items:center;gap:8px;margin-top:6px}
+.st button{width:36px;height:32px;padding:0;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-size:20px;line-height:1}
+.it .n .st b{display:inline;min-width:26px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="total">
+    <small>Abhi kul udhar baaki</small>
+    <div class="big" id="bal">₹0</div>
+    <div class="row"><span id="td"></span><span id="wk"></span></div>
+    <div class="row"><span id="all"></span><span id="paid"></span></div>
+  </div>
+  <div id="ban"></div>
+  <div class="btns">
+    <button class="p" id="addB">+ Saman joda</button>
+    <button class="s" id="payB">Paisa diya</button>
+    <button class="s" id="waB" style="color:#1a8f4a">WhatsApp</button>
+  </div>
+  <div class="tabs"><button class="on" data-t="h">Hafta-wise</button><button data-t="d">Roz ka udhar</button><button data-t="p">Saman-wise</button></div>
+  <div id="list"></div>
+  <label>Reminder ka din (hafte ke last me)
+    <select id="rd"></select>
+  </label>
+  <label>Dukandar ka WhatsApp number (optional)
+    <input id="ph" type="tel" inputmode="tel" placeholder="10 digit number">
+  </label>
+<button class="s" id="rsB" style="width:100%;margin-top:18px;color:var(--due)">Reset – naya hisab shuru karo</button>
+</main>
+
+<dialog id="dR"><b>Poora hisab reset karo</b>
+  <p style="color:var(--mut);font-size:14px">Saara saman aur paisa ka record mit jayega aur hisab ₹0 se shuru hoga. Dukandar ka number aur reminder ka din bana rahega. Password daalo.</p>
+  <input id="rp" type="password" inputmode="numeric" placeholder="Password">
+  <div class="err" id="re"></div>
+  <div class="btns"><button class="s" data-close>Cancel</button><button class="p" id="rgo" style="background:var(--due);color:#fff">Reset karo</button></div>
+</dialog>
+<dialog id="dA"><b>Naya saman</b>
+  <div class="chips" id="chips"></div>
+  <label>Saman ka naam<input id="n" list="dl" placeholder="jaise: atta, chawal, tel" autocomplete="off"></label>
+  <datalist id="dl"></datalist>
+  <div class="two">
+    <label>Kitna (qty)<input id="q" type="number" inputmode="decimal" value="1" min="0" step="any"></label>
+    <label>Bhav (₹ per piece/kg)<input id="pr" type="number" inputmode="decimal" min="0" step="any"></label>
+  </div>
+  <label>Tareekh<input id="d" type="date"></label>
+  <div class="pv" id="pv"></div><div class="err" id="err"></div>
+  <div class="btns" style="flex-wrap:wrap"><button class="s" data-close>Cancel</button><button class="p" id="saveA">Save</button><button id="saveW" style="flex-basis:100%;background:#25D366;color:#06260f">Save + dukandar ko WhatsApp bhejo</button></div>
+</dialog>
+
+<dialog id="dP"><b>Udhar ka paisa diya</b>
+  <label>Kitna diya (₹)<input id="pa" type="number" inputmode="decimal" min="0" step="any"></label>
+  <label>Tareekh<input id="pd" type="date"></label>
+  <div class="btns"><button class="s" data-close>Cancel</button><button class="p" id="saveP">Save</button></div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const KEY="udhar-khata-v1";
+let S={items:[],pays:[],rd:0},tab="h";
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const DAYS=["Ravivaar","Somvaar","Mangalvaar","Budhvaar","Guruvaar","Shukravaar","Shanivaar"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const inr=n=>"₹"+(Math.round(n*100)/100).toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const P=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const fd=s=>{const d=P(s);return d.getDate()+" "+MON[d.getMonth()]};
+const wkStart=s=>{const d=P(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)};
+const wkLabel=k=>{const a=P(k),b=new Date(a);b.setDate(b.getDate()+6);return fd(k)+" – "+fd(iso(b))};
+const tot=i=>i.qty*i.price;
+const EM=[["atta|aata|maida|besan","🌾"],["chawal|rice","🍚"],["dal|daal","🫘"],["tel|oil","🛢️"],["namak|salt","🧂"],["cheeni|chini|sugar","🍬"],["chai|tea","🍵"],["doodh|milk","🥛"],["pyaz|onion","🧅"],["aloo|potato","🥔"],["tamatar|tomato","🍅"],["sabun|soap","🧼"],["biscuit","🍪"],["ghee|makhan|butter","🧈"],["ande|anda|egg","🥚"],["bread|pav","🍞"],["masala|mirch|haldi","🌶️"],["coffee","☕"],["maggi|noodles","🍜"],["paneer","🧀"],["sabzi|sabji","🥬"],["fal|fruit|kela|seb","🍎"],["shampoo|detergent|surf","🧴"]];
+const emoji=n=>{n=n.toLowerCase();const f=QK.find(([k])=>k.toLowerCase()===n.trim());if(f)return f[1];for(const[k,e]of EM)if(new RegExp("("+k+")").test(n))return e;return"🛒"};
+let curEm="";
+
+function render(){
+  const bought=S.items.reduce((a,i)=>a+tot(i),0), paid=S.pays.reduce((a,p)=>a+p.amt,0), bal=bought-paid;
+  const thisW=wkStart(iso(new Date()));
+  const wk=S.items.filter(i=>wkStart(i.date)===thisW).reduce((a,i)=>a+tot(i),0);
+  $("#bal").textContent=inr(Math.max(bal,0));
+  $("#wk").textContent="Is hafte ka: "+inr(wk);
+  $("#td").textContent="Aaj ka udhar: "+inr(S.items.filter(i=>i.date===iso(new Date())).reduce((a,i)=>a+tot(i),0));
+  $("#all").textContent="Kul saman liya: "+inr(bought);
+  $("#paid").textContent="Ab tak diya: "+inr(paid);
+  const today=new Date().getDay();
+  $("#ban").innerHTML = bal>0 && today===S.rd
+    ? `<div class="banner">Aaj ${DAYS[today]} hai – grocery bhaiya ko ${inr(bal)} udhar dene ka din. Paisa de do to “Paisa diya” dabao.</div>`
+    : (bal>0?`<div style="color:var(--mut);font-size:14px;margin:8px 2px">Agla reminder: ${DAYS[S.rd]} ko</div>`:"");
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  const L=$("#list");
+  if(!S.items.length&&!S.pays.length){L.innerHTML='<div class="empty">Abhi kuch nahi joda.<br>“+ Saman joda” dabake pehla saman likho.</div>';return}
+  if(tab==="p"){
+    const m={};
+    S.items.forEach(i=>{const k=i.name.trim().toLowerCase();(m[k]=m[k]||{n:i.name,q:0,t:0,last:0}).q+=i.qty;m[k].t+=tot(i);m[k].last=i.price});
+    L.innerHTML=Object.values(m).sort((a,b)=>b.t-a.t).map(x=>`<div class="it"><span class="em">${emoji(x.n)}</span><div class="n"><b>${esc(x.n)}</b><span>Total ${x.q} • aakhri bhav ${inr(x.last)}</span></div><div class="a">${inr(x.t)}</div></div>`).join("");
+    return;
+  }
+  if(tab==="d"){
+    const g={};
+    S.items.forEach(i=>(g[i.date]=g[i.date]||{i:[],p:0}).i.push(i));
+    S.pays.forEach(p=>(g[p.date]=g[p.date]||{i:[],p:0}).p+=p.amt);
+    L.innerHTML=Object.keys(g).sort().reverse().map(k=>{const x=g[k],t=x.i.reduce((a,i)=>a+tot(i),0);
+      return `<h3><span>${DAYS[P(k).getDay()]}, ${fd(k)}</span><span>Udhar ${inr(t)}</span></h3>`+x.i.map(i=>`<div class="it"><span class="em">${i.em||emoji(i.name)}</span><div class="n"><b>${esc(i.name)}</b><span>${i.qty} × ${inr(i.price)}</span></div><div class="a">${inr(tot(i))}</div></div>`).join("")+(x.p?`<div class="it pay"><span class="em">💸</span><div class="n"><b>Paisa diya</b></div><div class="a">− ${inr(x.p)}</div></div>`:"");
+    }).join("");
+    return;
+  }
+  const rows=[...S.items.map(i=>({...i,k:"i"})),...S.pays.map(p=>({...p,k:"p"}))];
+  const g={};rows.forEach(r=>(g[wkStart(r.date)]=g[wkStart(r.date)]||[]).push(r));
+  L.innerHTML=Object.keys(g).sort().reverse().map(k=>{
+    const rs=g[k].sort((a,b)=>b.date.localeCompare(a.date));
+    const sum=rs.reduce((a,r)=>a+(r.k==="i"?tot(r):0),0);
+    return `<h3><span>${wkLabel(k)}</span><span>${inr(sum)}</span></h3>`+rs.map(r=>r.k==="i"
+      ?`<div class="it"><span class="em">${r.em||emoji(r.name)}</span><div class="n"><b>${esc(r.name)}</b><span>${fd(r.date)} • ${r.qty} × ${inr(r.price)}</span><div class="st"><button data-q="-${r.id}" aria-label="Ek kam">−</button><b>${r.qty}</b><button data-q="${r.id}" aria-label="Ek zyada">+</button></div></div><div class="a">${inr(tot(r))}</div><button class="x" data-del="i${r.id}" aria-label="Hatao">×</button></div>`
+      :`<div class="it pay"><span class="em">💸</span><div class="n"><b>Paisa diya</b><span>${fd(r.date)}</span></div><div class="a">− ${inr(r.amt)}</div><button class="x" data-del="p${r.id}" aria-label="Hatao">×</button></div>`).join("");
+  }).join("");
+}
+
+$("#rd").innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join("");
+$("#rd").value=S.rd;
+$("#ph").value=S.ph||"";
+$("#ph").onchange=e=>{S.ph=e.target.value.replace(/\D/g,"");save()};
+function bal(){return S.items.reduce((a,i)=>a+tot(i),0)-S.pays.reduce((a,p)=>a+p.amt,0)}
+function sendWA(msg){let n=(S.ph||"").replace(/\D/g,"");if(n.length===10)n="91"+n;const a=document.createElement("a");a.href="https://wa.me/"+n+"?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+$("#rd").onchange=e=>{S.rd=+e.target.value;save();render()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+
+function pv(){const t=(+$("#q").value||0)*(+$("#pr").value||0);$("#pv").textContent=t?"Total: "+inr(t):""}
+["#q","#pr"].forEach(s=>$(s).oninput=pv);
+$("#addB").onclick=()=>{curEm="";$("#err").textContent="";$("#n").value="";$("#pr").value="";$("#q").value=1;$("#d").value=iso(new Date());pv();const names=[...new Set(S.items.map(i=>i.name))];$("#dl").innerHTML=names.map(n=>`<option value="${esc(n)}">`).join("");$("#dA").showModal()};
+$("#n").onchange=()=>{const l=[...S.items].reverse().find(i=>i.name.toLowerCase()===$("#n").value.trim().toLowerCase());if(l&&!$("#pr").value){$("#pr").value=l.price;pv()}};
+function addItem(wa){const name=$("#n").value.trim(),qty=+$("#q").value,price=+$("#pr").value;if(!name||!qty||!price){$("#err").textContent="Naam, kitna aur bhav teeno bharo.";return}const date=$("#d").value||iso(new Date());S.items.push({id:Date.now(),name,qty,price,em:curEm||emoji(name),date});save();$("#dA").close();render();if(wa)sendWA("Namaste bhaiya, maine "+fd(date)+" ko "+qty+" "+name+" ("+inr(price)+" ke hisab se) udhar me note kar liya hai. Is saman ka total "+inr(qty*price)+". Ab tak ka kul udhar "+inr(bal())+". Dhanyavaad.")}
+$("#saveA").onclick=()=>addItem(false);
+$("#saveW").onclick=()=>addItem(true);
+$("#waB").onclick=()=>{const w=wkStart(iso(new Date())),its=S.items.filter(i=>wkStart(i.date)===w);const lines=its.map(i=>(i.em||emoji(i.name))+" "+i.name+": "+i.qty+" x "+inr(i.price)+" = "+inr(tot(i))).join("\n");sendWA("Namaste bhaiya, mera is hafte ka udhar hisab:\n"+(lines||"(is hafte koi saman nahi)")+"\n\nAb tak ka kul udhar baaki: "+inr(Math.max(bal(),0))+". Main jaldi de dunga.")};
+$("#payB").onclick=()=>{$("#pa").value="";$("#pd").value=iso(new Date());$("#dP").showModal()};
+$("#saveP").onclick=()=>{const amt=+$("#pa").value;if(!amt){$("#pa").placeholder="Pehle rakam bharo";return}S.pays.push({id:Date.now(),amt,date:$("#pd").value||iso(new Date())});save();$("#dP").close();render()};
+$("#list").onclick=e=>{const q=e.target.dataset.q;if(q){const id=Math.abs(+q),it=S.items.find(i=>i.id===id);if(it){if(q[0]==="-"){if(it.qty>1)it.qty-=1}else it.qty+=1;save();render()}return}const d=e.target.dataset.del;if(!d)return;const t=e.target;if(t.dataset.sure!=="1"){t.dataset.sure="1";t.textContent="Hatao?";setTimeout(()=>{t.dataset.sure="";t.textContent="×"},3000);return}const id=+d.slice(1);if(d[0]==="i")S.items=S.items.filter(i=>i.id!==id);else S.pays=S.pays.filter(p=>p.id!==id);save();render()};
+const QK=[["Atta","🌾"],["Chawal","🍚"],["Dal","🫘"],["Rajma","🫘"],["Chana","🫘"],["Matar","🧅"],["Moongfali","🥜"],["Suji","🌾"],["Maida","🌾"],["Besan","🌾"],["Poha","🌾"],["Daliya","🌾"],["Sewai","🍝"],["Maggi","🍜"],["Bread","🍞"],["Pav","🥖"],["Biscuit","🍪"],["Namkeen","🍿"],["Chips","🍟"],["Chocolate","🍫"],["Namak","🧂"],["Mirch","🌶️"],["Haldi","🟡"],["Dhaniya","🌿"],["Jeera","🌿"],["Garam masala","🌶️"],["Lahsun","🧄"],["Adrak","🫚"],["Pyaz","🧅"],["Tel","🛢️"],["Ghee","🧈"],["Makhan","🧈"],["Doodh","🥛"],["Dahi","🥣"],["Paneer","🧀"],["Cheese","🧀"],["Ande","🥚"],["Cheeni","🍬"],["Gud","🍯"],["Shahad","🍯"],["Chai patti","🍵"],["Coffee","☕"],["Cold drink","🥤"],["Juice","🧃"],["Paani bottle","💧"],["Aloo","🥔"],["Tamatar","🍅"],["Gajar","🥕"],["Palak","🥬"],["Gobhi","🥦"],["Baingan","🍆"],["Kheera","🥒"],["Shimla mirch","🫑"],["Nimbu","🍋"],["Makka","🌽"],["Kela","🍌"],["Seb","🍎"],["Aam","🥭"],["Santra","🍊"],["Angoor","🍇"],["Tarbooz","🍉"],["Badam","🥜"],["Sabun","🧼"],["Shampoo","🧴"],["Surf","🧴"],["Bartan sabun","🧽"],["Toothpaste","🪥"],["Tissue","🧻"],["Phenyl","🧴"],["Jhadu","🧹"],["Machis","🔥"],["Mombatti","🕯️"],["Razor","🪒"]];
+$("#chips").innerHTML=QK.map(([n,e])=>`<button type="button" data-n="${n}" data-e="${e}">${e} ${n}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#n").value=b.dataset.n;curEm=b.dataset.e;const l=[...S.items].reverse().find(i=>i.name.toLowerCase()===b.dataset.n.toLowerCase());if(l)$("#pr").value=l.price;pv();$("#pr").focus()};
+$("#n").oninput=()=>{curEm=""};
+$("#rsB").onclick=()=>{$("#rp").value="";$("#re").textContent="";$("#dR").showModal()};
+$("#rgo").onclick=()=>{if($("#rp").value!=="1234"){$("#re").textContent="Galat password.";return}S.items=[];S.pays=[];save();$("#dR").close();render()};
+render();
+</script>
+</body>
+</html>
